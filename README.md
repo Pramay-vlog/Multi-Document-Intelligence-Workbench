@@ -147,8 +147,8 @@ npm run samples:generate  # Regenerate synthetic files in /samples
 
 ### Decisions made personally
 
-- *[Placeholder for human author to fill in architectural, product, or tradeoff decisions made personally]*
-- *[Placeholder for human author]*
+- The usecase of Sqlite DB was intended for Speed (Raw level query execution without ORMs) with a Postgres migaration path.
+- Two-stage design to keep provenance, quote verification to catch hallucination, mock provider so it runs offline.
 
 ---
 

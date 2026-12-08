@@ -112,6 +112,17 @@ describe('API integration (supertest)', () => {
     expect(fetchRes.status).toBe(200);
     expect(fetchRes.body.id).toBe(analysis.id);
 
+    // Running a second analysis against the same documents must not collide on finding IDs
+    const secondAnalysisRes = await request(app)
+      .post('/api/v1/analyses')
+      .send({
+        instruction: 'Compare all documents',
+        documentIds: [doc1Id, doc2Id],
+      });
+    expect(secondAnalysisRes.status).toBe(201);
+    const secondAnalysis = AnalysisResultSchema.parse(secondAnalysisRes.body);
+    expect(secondAnalysis.id).not.toBe(analysis.id);
+
     // Delete doc1 and verify DB row & stored file are removed
     const delRes = await request(app).delete(`/api/v1/documents/${doc1Id}`);
     expect(delRes.status).toBe(204);

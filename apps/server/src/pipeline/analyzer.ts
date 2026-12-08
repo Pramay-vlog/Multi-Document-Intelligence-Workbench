@@ -257,6 +257,11 @@ export async function runTwoStageAnalysis(
 
   const stage2 = await runStage2WithRepair(provider, instruction, stage1Results);
 
+  const scopedFindings = stage2.findings.map((finding, idx) => ({
+    ...finding,
+    id: `${analysisId}#${idx + 1}`,
+  }));
+
   const assembled: AnalysisResult = {
     id: analysisId,
     instruction,
@@ -265,7 +270,7 @@ export async function runTwoStageAnalysis(
     documents: orderedDocInfos,
     summary: stage2.summary,
     comparisonTable: stage2.comparisonTable,
-    findings: stage2.findings,
+    findings: scopedFindings,
   };
 
   return verifyAnalysisProvenance(assembled, chunksById);

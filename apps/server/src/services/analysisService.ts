@@ -89,9 +89,16 @@ export class AnalysisService {
       const appErr =
         err instanceof AppError
           ? err
-          : new AppError('LLM_UNAVAILABLE', 'Analysis failed unexpectedly', 503);
+          : new AppError('INTERNAL_ERROR', 'Analysis failed unexpectedly', 500);
       this.repo.failAnalysis(analysisId, appErr.code, null);
-      logger.error({ analysisId, code: appErr.code }, 'Analysis failed');
+      logger.error(
+        {
+          analysisId,
+          code: appErr.code,
+          errName: err instanceof Error ? err.name : 'UnknownError',
+        },
+        'Analysis failed',
+      );
       throw appErr;
     }
   }

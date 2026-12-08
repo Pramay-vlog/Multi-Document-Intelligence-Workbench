@@ -82,7 +82,12 @@ export async function validateUploadedFile(
     throw new AppError('EMPTY_DOCUMENT', 'Uploaded file is empty (0 bytes)', 422);
   }
 
-  const sniffed = await fileTypeFromBuffer(buffer);
+  let sniffed;
+  try {
+    sniffed = await fileTypeFromBuffer(buffer);
+  } catch {
+    sniffed = undefined;
+  }
 
   if (IMAGE_EXTENSIONS.has(ext) || (sniffed && sniffed.mime.startsWith('image/'))) {
     throw new AppError(

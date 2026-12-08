@@ -1,0 +1,37 @@
+{
+  "name": "multi-document-intelligence-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @workbench/shared && concurrently -n shared,server,web -c cyan,green,magenta \"npm run dev -w @workbench/shared\" \"npm run dev -w @workbench/server\" \"npm run dev -w @workbench/web\"",
+    "build": "npm run build -w @workbench/shared && npm run build -w @workbench/server && npm run build -w @workbench/web",
+    "test": "npm run build -w @workbench/shared && vitest run",
+    "test:watch": "npm run build -w @workbench/shared && vitest",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,css}\"",
+    "typecheck": "npm run build -w @workbench/shared && npm run typecheck -w @workbench/server && npm run typecheck -w @workbench/web",
+    "db:migrate": "npm run build -w @workbench/shared && npm run db:migrate -w @workbench/server",
+    "db:seed": "npm run build -w @workbench/shared && npm run db:seed -w @workbench/server",
+    "samples:generate": "npm run samples:generate -w @workbench/server"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.16.0",
+    "@types/node": "^22.10.2",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.16.0",
+    "globals": "^15.13.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^3.2.4"
+  },
+  "overrides": {
+    "vite": "^6.4.6"
+  }
+}
